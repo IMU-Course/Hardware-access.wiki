@@ -1,34 +1,318 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1><span>ST7789 Display</span></h1><p><span>The S3 MINI PRO used in this course includes an onboard </span><strong><span>0.85-inch 128 × 128 TFT display</span></strong><span> controlled by the </span><strong><span>ST7789 display controller</span></strong><span>.</span></p><p><span>The display gives the ESP32-S3 a visual output interface that can be used for:</span></p><ul><li><p><span>Text</span></p></li><li><p><span>Numbers</span></p></li><li><p><span>Shapes</span></p></li><li><p><span>Graphics</span></p></li><li><p><span>Images</span></p></li><li><p><span>Animations</span></p></li><li><p><span>Clocks</span></p></li><li><p><span>Menus</span></p></li><li><p><span>Sensor information</span></p></li><li><p><span>Interactive programs</span></p></li><li><p><span>Simple games</span></p></li></ul><div><hr></div><h2><span>1. Display Specifications</span></h2>
-Feature | Description
--- | --
-Display Type | TFT LCD
-Controller | ST7789
-Screen Size | 0.85 inch
-Resolution | 128 × 128 pixels
-Communication | SPI
-Board | WEMOS S3 MINI PRO
+# ST7789 Display
 
-<p><span>These files should be linked to the corresponding source files in the repository.</span></p><div><hr></div><h2><span>16. Modifying the Examples</span></h2><p><span>An important part of the course is not just running the examples but modifying them.</span></p><p><span>Possible modifications include:</span></p><ul><li><p><span>Changing displayed text</span></p></li><li><p><span>Changing colours</span></p></li><li><p><span>Moving text to another position</span></p></li><li><p><span>Changing fonts</span></p></li><li><p><span>Changing background images</span></p></li><li><p><span>Changing image order</span></p></li><li><p><span>Changing slideshow delay</span></p></li><li><p><span>Adding buttons</span></p></li><li><p><span>Changing the clock</span></p></li><li><p><span>Adding animations</span></p></li><li><p><span>Combining text and images</span></p></li></ul><p><span>This helps develop an understanding of how the driver functions work.</span></p><div><hr></div><h2><span>17. Buttons and the Display</span></h2><p><span>The onboard buttons can be combined with the display to create interactive programs.</span></p><p><span>Examples include:</span></p><pre><code><span>Button Press
+The S3 MINI PRO used in this course includes an onboard **0.85-inch 128 × 128 TFT display** controlled by the **ST7789 display controller**.
+
+The display provides a visual output interface that can be used for:
+
+- Text
+- Numbers
+- Shapes
+- Graphics
+- Images
+- Animations
+- Clocks
+- Menus
+- Sensor information
+- Interactive programs
+- Simple games
+
+## 1. Display Specifications
+
+| Feature | Description |
+|---|---|
+| Display Type | TFT LCD |
+| Controller | ST7789 |
+| Screen Size | 0.85 inch |
+| Resolution | 128 × 128 pixels |
+| Communication | SPI |
+| Board | WEMOS S3 MINI PRO |
+
+## 2. Display Connections
+
+The display is already connected internally to the ESP32-S3, so no external wiring is required.
+
+| Display Function | GPIO |
+|---|---|
+| Backlight | GPIO33 |
+| Reset | GPIO34 |
+| Chip Select (CS) | GPIO35 |
+| Data / Command (DC) | GPIO36 |
+| MOSI | GPIO38 |
+| SCK / Clock | GPIO40 |
+
+```text
+ESP32-S3
+   |
+   |-- GPIO33 --> Backlight
+   |-- GPIO34 --> Reset
+   |-- GPIO35 --> Chip Select
+   |-- GPIO36 --> Data / Command
+   |-- GPIO38 --> MOSI
+   |-- GPIO40 --> Clock
+   |
+   v
+ST7789 TFT Display
+```
+
+## 3. SPI Communication
+
+SPI stands for **Serial Peripheral Interface**.
+
+| Signal | Purpose |
+|---|---|
+| SCK | Provides the communication clock |
+| MOSI | Sends display data from the ESP32-S3 |
+| CS | Selects the display |
+| DC | Indicates whether data is a command or display data |
+| RST | Resets the display |
+| BL | Controls the backlight |
+
+## 4. Display Driver
+
+The MicroPython driver used during the course is:
+
+```text
+st7789_mpy
+```
+
+The driver provides functions for:
+
+- Initializing the display
+- Filling the screen with colours
+- Drawing pixels
+- Lines
+- Rectangles
+- Circles
+- Polygons
+- Displaying text
+- Fonts
+- JPG images
+- PNG images
+- Scrolling
+- Rotation
+
+## 5. Basic Display Process
+
+```text
+Import Modules
+      |
+      v
+Configure SPI
+      |
+      v
+Configure Display Pins
+      |
+      v
+Create ST7789 Object
+      |
+      v
+Initialize Display
+      |
+      v
+Draw Text / Graphics / Images
+```
+
+## 6. Display Coordinate System
+
+The screen resolution is:
+
+```text
+128 × 128 pixels
+```
+
+Top-left normally starts at:
+
+```text
+X = 0
+Y = 0
+```
+
+```text
+(0,0) -----------------> X
+  |
+  |
+  |
+  v
+  Y
+```
+
+## 7. Colours
+
+The display can show colours such as:
+
+- Black
+- White
+- Red
+- Green
+- Blue
+- Yellow
+- Cyan
+- Magenta
+
+## 8. Displaying Text
+
+A text operation normally requires:
+
+- Font
+- Text
+- X position
+- Y position
+- Text colour
+- Background colour
+
+## 9. Fonts
+
+Fonts can be used for:
+
+- Small text
+- Large headings
+- Clock displays
+- Decorative text
+- User interfaces
+
+## 10. Graphics and Shapes
+
+The display driver can draw:
+
+- Pixels
+- Lines
+- Rectangles
+- Filled rectangles
+- Circles
+- Filled circles
+- Polygons
+
+## 11. JPG Images
+
+Course example:
+
+```text
+jpg_test.py
+```
+
+This demonstrates:
+
+- Loading an image
+- Decoding JPG data
+- Positioning the image
+- Rendering it on the TFT
+
+## 12. PNG Images
+
+Examples:
+
+```text
+png_test.py
+png_slideshow.py
+```
+
+These introduce:
+
+- Image loading
+- Lists
+- Loops
+- Timing
+- Sequential image display
+- Screen updates
+
+## 13. NASA Image Examples
+
+NASA images were used to demonstrate:
+
+- Image rendering
+- Background images
+- Image switching
+- Combining images and text
+- Visual quality of the display
+
+## 14. Clock Example
+
+The clock example combines:
+
+```text
+Display
++
+Background Image
++
+Font
++
+Real-Time Clock
++
+Buttons
+```
+
+## 15. Examples Explored
+
+| File | Purpose |
+|---|---|
+| `hello_test.py` | Basic text/display test |
+| `jpg_test.py` | JPG image rendering |
+| `png_test.py` | PNG image rendering |
+| `png_slideshow.py` | Displays multiple PNG images sequentially |
+| `nasa_clock_test.py` | Displays a clock over a NASA background |
+
+## 16. Modifying the Examples
+
+Possible modifications include:
+
+- Changing displayed text
+- Changing colours
+- Moving text
+- Changing fonts
+- Changing background images
+- Changing image order
+- Changing slideshow delay
+- Adding buttons
+- Modifying the clock
+- Adding animations
+- Combining text and images
+
+## 17. Buttons and the Display
+
+```text
+Button Press
     |
     v
 Program Detects Input
     |
     v
-Change Display</span></code></pre><p><span>Buttons could be used to:</span></p><ul><li><p><span>Change images</span></p></li><li><p><span>Change screens</span></p></li><li><p><span>Increase or decrease values</span></p></li><li><p><span>Change the clock</span></p></li><li><p><span>Move objects</span></p></li><li><p><span>Navigate menus</span></p></li><li><p><span>Control a game</span></p></li></ul><p><span>This is one of the first stages of combining multiple onboard devices.</span></p><div><hr></div><h2><span>18. Animation</span></h2><p><span>Animation can be created by repeatedly updating the display.</span></p><p><span>For example:</span></p><pre><code><span>Draw Object
+Change Display
+```
+
+Buttons can be used to:
+
+- Change images
+- Change screens
+- Increase or decrease values
+- Adjust a clock
+- Move objects
+- Navigate menus
+- Control games
+
+## 18. Animation
+
+```text
+Draw Object
      |
      v
 Wait
      |
      v
-Erase / Redraw Object
+Erase / Redraw
      |
      v
 Change Position
      |
      v
-Repeat</span></code></pre><p><span>Animation introduces concepts such as:</span></p><ul><li><p><span>Timing</span></p></li><li><p><span>Coordinates</span></p></li><li><p><span>Loops</span></p></li><li><p><span>Screen refresh</span></p></li><li><p><span>Object movement</span></p></li></ul><div><hr></div><h2><span>19. Pong / Ping-Pong Game</span></h2><p><span>One suggested exercise is to investigate how a simple </span><strong><span>Pong game</span></strong><span> could be created.</span></p><p><span>A basic Pong-style application could combine:</span></p><pre><code><span>Display
+Repeat
+```
+
+## 19. Pong / Ping-Pong Game
+
+A simple Pong program could combine:
+
+```text
+Display
 +
 Graphics
 +
@@ -36,9 +320,56 @@ Buttons
 +
 Timing
 +
-Game Logic</span></code></pre><p><span>The display would draw:</span></p><ul><li><p><span>Ball</span></p></li><li><p><span>Paddle(s)</span></p></li><li><p><span>Score</span></p></li></ul><p><span>The buttons could control paddle movement.</span></p><p><span>This exercise would help demonstrate how several concepts from earlier exercises can be combined into one interactive program.</span></p><div><hr></div><h2><span>20. Avoiding Unnecessary Global Variables</span></h2><p><span>As display programs become larger, code organization becomes increasingly important.</span></p><p><span>Instead of storing every value globally, related information can be kept:</span></p><ul><li><p><span>Inside functions</span></p></li><li><p><span>Inside classes</span></p></li><li><p><span>As function parameters</span></p></li><li><p><span>As local variables</span></p></li></ul><p><span>For example, instead of repeatedly modifying a global display state, a function can be written to handle a particular screen:</span></p><pre><code><span>def show_home_screen(tft):
+Game Logic
+```
+
+The display could draw:
+
+- Ball
+- Paddle or paddles
+- Score
+
+## 20. Avoiding Unnecessary Global Variables
+
+```python
+def show_home_screen(tft):
     # Draw the home screen
-    pass</span></code></pre><p><span>This makes larger programs easier to:</span></p><ul><li><p><span>Read</span></p></li><li><p><span>Modify</span></p></li><li><p><span>Test</span></p></li><li><p><span>Debug</span></p></li><li><p><span>Reuse</span></p></li></ul><div><hr></div><h2><span>21. What to Explore</span></h2><p><span>During the display stage of the course, experiment with:</span></p><ul><li><p><span>Text</span></p></li><li><p><span>Different fonts</span></p></li><li><p><span>Colours</span></p></li><li><p><span>Lines</span></p></li><li><p><span>Rectangles</span></p></li><li><p><span>Circles</span></p></li><li><p><span>Images</span></p></li><li><p><span>JPG files</span></p></li><li><p><span>PNG files</span></p></li><li><p><span>Slideshows</span></p></li><li><p><span>Scrolling</span></p></li><li><p><span>Rotation</span></p></li><li><p><span>Animation</span></p></li><li><p><span>Buttons</span></p></li><li><p><span>Interactive interfaces</span></p></li><li><p><span>Simple games</span></p></li></ul><p><span>The aim is to understand what the display driver can do and how its functions can be used to build more complex applications.</span></p><div><hr></div><h2><span>22. Key Lesson</span></h2><p><span>The display introduces a much richer form of output than the RGB LED.</span></p><p><span>The relationship can be represented as:</span></p><pre><code><span>MicroPython Program
+    pass
+```
+
+This makes programs easier to:
+
+- Read
+- Modify
+- Test
+- Debug
+- Reuse
+
+## 21. What to Explore
+
+Experiment with:
+
+- Text
+- Fonts
+- Colours
+- Lines
+- Rectangles
+- Circles
+- Images
+- JPG
+- PNG
+- Slideshows
+- Scrolling
+- Rotation
+- Animation
+- Buttons
+- Interactive interfaces
+- Simple games
+
+## 22. Key Lesson
+
+```text
+MicroPython Program
         |
         v
 ST7789 Driver
@@ -56,6 +387,7 @@ ST7789 Controller
 TFT Display
         |
         v
-Text / Graphics / Images</span></code></pre><p><span>The main objective is not simply to display something on the screen, but to understand how the software driver allows MicroPython to control the display hardware.</span></p></body></html><!--EndFragment-->
-</body>
-</html>
+Text / Graphics / Images
+```
+
+The objective is not simply to make something appear on the display, but to understand how the MicroPython driver communicates with and controls the display hardware.
