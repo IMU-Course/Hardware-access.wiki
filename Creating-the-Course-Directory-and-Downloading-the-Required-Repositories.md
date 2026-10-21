@@ -1,23 +1,170 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1><span>Creating the Course Directory and Downloading the Required Repositories</span></h1><p><span>After installing the Linux prerequisites, the next step is to create the working directory for the course and download the repositories required for the S3 MINI PRO environment.</span></p><p><span>The main course directory is:</span></p><pre><code><span>/opt/ucc/micros/esp32</span></code></pre><p><span>This keeps the ESP-IDF, MicroPython source code and display driver files organized in one place.</span></p><div><hr></div><h2><span>1. Create the Course Directory</span></h2><p><span>Run:</span></p><pre><code><span>sudo mkdir -p /opt/ucc/micros/esp32</span></code></pre><p><span>Then give your user ownership of the directory:</span></p><pre><code><span>sudo chown -R $USER:$USER /opt/ucc/micros/esp32</span></code></pre><p><span>Move into it:</span></p><pre><code><span>cd /opt/ucc/micros/esp32</span></code></pre><p><span>Check the current location:</span></p><pre><code><span>pwd</span></code></pre><p><span>Expected output:</span></p><pre><code><span>/opt/ucc/micros/esp32</span></code></pre><div><hr></div><h2><span>2. Required Repositories</span></h2><p><span>The course uses the following repositories:</span></p><h3><span>WEMOS MicroPython</span></h3><p><span>Repository:</span></p><p><a href="https://github.com/wemos/micropython"><span>https://github.com/wemos/micropython</span></a></p><p><span>Clone it using:</span></p><pre><code><span>git clone https://github.com/wemos/micropython.git</span></code></pre><p><span>This contains the MicroPython source code and board support used for the WEMOS S3 MINI PRO.</span></p><div><hr></div><h3><span>WEMOS MicroPython-lib</span></h3><p><span>Repository:</span></p><p><a href="https://github.com/wemos/micropython-lib"><span>https://github.com/wemos/micropython-lib</span></a></p><p><span>Clone it using:</span></p><pre><code><span>git clone https://github.com/wemos/micropython-lib.git</span></code></pre><p><span>This contains additional MicroPython libraries and modules.</span></p><div><hr></div><h3><span>ESP-IDF v5.5.5</span></h3><p><span>Repository:</span></p><p><a href="https://github.com/espressif/esp-idf"><span>https://github.com/espressif/esp-idf</span></a></p><p><span>For this course, </span><strong><span>ESP-IDF version 5.5.5</span></strong><span> is used.</span></p><p><span>Clone the exact version with its submodules:</span></p><pre><code><span>git clone -b v5.5.5 --recursive https://github.com/espressif/esp-idf.git esp-idf-v5.5.5</span></code></pre><p><span>The </span><code><span>--recursive</span></code><span> option is important because ESP-IDF depends on several Git submodules.</span></p><div><hr></div><h3><span>ST7789 MicroPython Driver</span></h3><p><span>Repository:</span></p><p><a href="https://github.com/russhughes/st7789_mpy"><span>https://github.com/russhughes/st7789_mpy</span></a></p><p><span>Clone it using:</span></p><pre><code><span>git clone https://github.com/russhughes/st7789_mpy.git</span></code></pre><p><span>This driver is used for working with the onboard ST7789 display on the S3 MINI PRO.</span></p><div><hr></div><h2><span>3. Create the ESP-IDF Link</span></h2><p><span>To make it easier to change ESP-IDF versions in future, create a symbolic link called:</span></p><pre><code><span>esp-idf</span></code></pre><p><span>that points to:</span></p><pre><code><span>esp-idf-v5.5.5</span></code></pre><p><span>Run:</span></p><pre><code><span>ln -s esp-idf-v5.5.5 esp-idf</span></code></pre><p><span>The directory structure should then look like:</span></p><pre><code><span>/opt/ucc/micros/esp32/
-├── esp-idf -&gt; esp-idf-v5.5.5
+# Creating the Course Directory and Downloading the Required Repositories
+
+After installing the Linux prerequisites, the next step is to create the working directory for the course and download the repositories required for the S3 MINI PRO environment.
+
+The main course directory is:
+
+```text
+/opt/ucc/micros/esp32
+```
+
+## 1. Create the Course Directory
+
+Run:
+
+```bash
+sudo mkdir -p /opt/ucc/micros/esp32
+sudo chown -R $USER:$USER /opt/ucc/micros/esp32
+cd /opt/ucc/micros/esp32
+```
+
+Check the current location:
+
+```bash
+pwd
+```
+
+Expected output:
+
+```text
+/opt/ucc/micros/esp32
+```
+
+## 2. Required Repositories
+
+### WEMOS MicroPython
+
+Repository:
+
+`https://github.com/wemos/micropython`
+
+Clone it using:
+
+```bash
+git clone https://github.com/wemos/micropython.git
+```
+
+### WEMOS MicroPython-lib
+
+Repository:
+
+`https://github.com/wemos/micropython-lib`
+
+Clone it using:
+
+```bash
+git clone https://github.com/wemos/micropython-lib.git
+```
+
+### ESP-IDF v5.5.5
+
+Repository:
+
+`https://github.com/espressif/esp-idf`
+
+Clone the exact version with its submodules:
+
+```bash
+git clone -b v5.5.5 --recursive https://github.com/espressif/esp-idf.git esp-idf-v5.5.5
+```
+
+### ST7789 MicroPython Driver
+
+Repository:
+
+`https://github.com/russhughes/st7789_mpy`
+
+Clone it using:
+
+```bash
+git clone https://github.com/russhughes/st7789_mpy.git
+```
+
+## 3. Create the ESP-IDF Link
+
+Create a symbolic link called:
+
+```text
+esp-idf
+```
+
+that points to:
+
+```text
+esp-idf-v5.5.5
+```
+
+Run:
+
+```bash
+ln -s esp-idf-v5.5.5 esp-idf
+```
+
+The directory structure should then look like:
+
+```text
+/opt/ucc/micros/esp32/
+├── esp-idf -> esp-idf-v5.5.5
 ├── esp-idf-v5.5.5
 ├── micropython
 ├── micropython-lib
-└── st7789_mpy</span></code></pre><p><span>The symbolic link allows commands such as:</span></p><pre><code><span>cd /opt/ucc/micros/esp32/esp-idf</span></code></pre><p><span>to continue working even if the actual ESP-IDF version is changed later.</span></p><div><hr></div><h2><span>4. Verify the ESP-IDF Version</span></h2><p><span>Move into the ESP-IDF source directory:</span></p><pre><code><span>cd /opt/ucc/micros/esp32/esp-idf-v5.5.5</span></code></pre><p><span>Then run:</span></p><pre><code><span>git describe --tags</span></code></pre><p><span>The output should indicate version:</span></p><pre><code><span>v5.5.5</span></code></pre><p><span>or a revision based on </span><code><span>v5.5.5</span></code><span>.</span></p><div><hr></div><h2><span>5. Verify the Downloaded Repositories</span></h2><p><span>Return to the main course directory:</span></p><pre><code><span>cd /opt/ucc/micros/esp32</span></code></pre><p><span>Then run:</span></p><pre><code><span>ls -l</span></code></pre><p><span>You should see:</span></p><pre><code><span>esp-idf
+└── st7789_mpy
+```
+
+## 4. Verify the ESP-IDF Version
+
+```bash
+cd /opt/ucc/micros/esp32/esp-idf-v5.5.5
+git describe --tags
+```
+
+The output should indicate version `v5.5.5` or a revision based on it.
+
+## 5. Verify the Downloaded Repositories
+
+```bash
+cd /opt/ucc/micros/esp32
+ls -l
+```
+
+You should see:
+
+```text
+esp-idf
 esp-idf-v5.5.5
 micropython
 micropython-lib
-st7789_mpy</span></code></pre><div><hr></div><h2><span>6. Optional: Using Another Windows Drive</span></h2><p><span>If the main Windows drive does not have enough free space, the repositories can be stored on another Windows partition.</span></p><p><span>For example:</span></p><pre><code><span>D:\UCC\micros\esp32</span></code></pre><p><span>is accessible from WSL as:</span></p><pre><code><span>/mnt/d/UCC/micros/esp32</span></code></pre><p><span>A symbolic link can then be created:</span></p><pre><code><span>sudo mkdir -p /opt/ucc/micros
-sudo ln -s /mnt/d/UCC/micros/esp32 /opt/ucc/micros/esp32</span></code></pre><p><span>This allows the course to continue using:</span></p><pre><code><span>/opt/ucc/micros/esp32</span></code></pre><p><span>while the actual files are physically stored on the larger Windows partition.</span></p><div><hr></div><h2><span>7. Why These Repositories Are Needed</span></h2>
-Repository | Purpose
--- | --
-wemos/micropython | MicroPython source and WEMOS board support
-wemos/micropython-lib | Additional MicroPython libraries
-esp-idf-v5.5.5 | ESP32 development framework used by MicroPython
-st7789_mpy | Driver for the ST7789 display
+st7789_mpy
+```
 
-<p><span>Together, these repositories provide the software foundation required for compiling and using MicroPython on the S3 MINI PRO.</span></p></body></html><!--EndFragment-->
-</body>
-</html>
+## 6. Optional: Using Another Windows Drive
+
+If the main Windows drive does not have enough free space, the repositories can be stored on another Windows partition.
+
+For example:
+
+```text
+D:\UCC\micros\esp32
+```
+
+is accessible from WSL as:
+
+```text
+/mnt/d/UCC/micros/esp32
+```
+
+A symbolic link can then be created:
+
+```bash
+sudo mkdir -p /opt/ucc/micros
+sudo ln -s /mnt/d/UCC/micros/esp32 /opt/ucc/micros/esp32
+```
+
+## 7. Why These Repositories Are Needed
+
+| Repository | Purpose |
+|---|---|
+| `wemos/micropython` | MicroPython source and WEMOS board support |
+| `wemos/micropython-lib` | Additional MicroPython libraries |
+| `esp-idf-v5.5.5` | ESP32 development framework used by MicroPython |
+| `st7789_mpy` | Driver for the ST7789 display |
